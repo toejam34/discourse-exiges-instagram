@@ -1,0 +1,16 @@
+plugins:
+  exiges_instagram_enabled:
+    default: false
+    client: true
+  exiges_instagram_access_token:
+    default: ""
+    secret: true
+  exiges_instagram_username:
+    default: "exigesdotcom"
+  exiges_instagram_category:
+    type: category
+    default: ""
+  exiges_instagram_first_posts:
+    default: 5
+    min: 1
+    max: 25
