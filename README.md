@@ -34,10 +34,11 @@ Later versions can be installed from the forum's `/admin/update` page.
    - **Instagram Login** tokens, which begin with `IG`. The forum renews these
      every week.
 3. In the admin panel, search the settings for `exiges_instagram`. Enter the token,
-   choose a category and turn on **exiges instagram enabled**.
+   choose an existing topic for the posts and turn on **exiges instagram enabled**.
+   To have a new topic made instead, leave the topic empty and choose a category.
 
-The forum looks for new posts every 30 minutes. The topic is made with the first
-posts, and you can move or rename it. If something needs fixing, such as a token
+The forum looks for new posts every 30 minutes. A topic it makes can be moved or
+renamed. If something needs fixing, such as a token
 that Instagram refuses, the admins get a message.
 
 Instagram may set its own cookies for people who view the topic.

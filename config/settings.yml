@@ -7,6 +7,9 @@ plugins:
     secret: true
   exiges_instagram_username:
     default: "exigesdotcom"
+  exiges_instagram_topic:
+    type: topic
+    default: ""
   exiges_instagram_category:
     type: category
     default: ""
