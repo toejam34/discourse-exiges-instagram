@@ -70,6 +70,41 @@ RSpec.describe ExigesInstagram::Importer do
     expect(shown).to eq(%w[post13 post14 post15])
   end
 
+  describe "with a chosen topic" do
+    fab!(:chosen) { Fabricate(:post).topic }
+
+    it "adds the posts there, without needing a category" do
+      SiteSetting.exiges_instagram_topic = chosen.id.to_s
+      SiteSetting.exiges_instagram_category = ""
+      stub_media(item(13), item(12), item(11))
+
+      expect { 2.times { run } }.not_to change { Topic.count }
+      expect(topic).to eq(chosen)
+      expect(shown).to eq(%w[post12 post13])
+    end
+
+    it "starts with the most recent posts when the topic is chosen later" do
+      stub_media(item(12), item(11))
+      run
+      SiteSetting.exiges_instagram_topic = chosen.id.to_s
+      stub_media(item(13), item(12), item(11))
+      run
+
+      expect(topic).to eq(chosen)
+      expect(shown).to eq(%w[post12 post13])
+    end
+
+    it "tells admins when the topic has been deleted, and makes no other" do
+      SiteSetting.exiges_instagram_topic = chosen.id.to_s
+      chosen.trash!
+      stub_media(item(11))
+      run
+
+      expect(topic).to be_nil
+      expect(admin_messages.first.first_post.raw).to include("no longer exists")
+    end
+  end
+
   it "ignores addresses that are not Instagram posts" do
     stub_media(item(12).merge(permalink: "https://example.com/p/post12/"), item(11))
     run

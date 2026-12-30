@@ -2,7 +2,7 @@
 
 # name: discourse-exiges-instagram
 # about: Shows new posts from the Exiges.com Instagram account in one forum topic
-# version: 0.1.0
+# version: 0.2.0
 # authors: Andy
 # url: https://github.com/toejam34/discourse-exiges-instagram
 

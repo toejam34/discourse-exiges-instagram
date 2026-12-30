@@ -25,7 +25,9 @@ module ExigesInstagram
       if SiteSetting.exiges_instagram_access_token.blank?
         raise Problem.new(:token, I18n.t("exiges_instagram.problems.token"))
       end
-      if !Category.exists?(id: SiteSetting.exiges_instagram_category.to_i)
+      if chosen_topic_id
+        start_in_chosen_topic
+      elsif !Category.exists?(id: SiteSetting.exiges_instagram_category.to_i)
         raise Problem.new(:category, I18n.t("exiges_instagram.problems.category"))
       end
 
@@ -62,7 +64,22 @@ module ExigesInstagram
       store.set("last_posted_at", published_at(item).iso8601)
     end
 
-    # Made with the first post. An admin can move or rename it.
+    def chosen_topic_id
+      SiteSetting.exiges_instagram_topic.to_i.nonzero?
+    end
+
+    # A newly chosen topic starts with the most recent posts, like a new one.
+    def start_in_chosen_topic
+      if !Topic.exists?(id: chosen_topic_id)
+        raise Problem.new(:topic, I18n.t("exiges_instagram.problems.topic"))
+      end
+      return if store.get("topic_id") == chosen_topic_id
+
+      store.remove("last_posted_at")
+      store.set("topic_id", chosen_topic_id)
+    end
+
+    # Made with the first post if none is chosen. An admin can move or rename it.
     def topic
       existing = Topic.find_by(id: store.get("topic_id"))
       return existing if existing
