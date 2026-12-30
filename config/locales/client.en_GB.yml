@@ -1,4 +1,9 @@
 en_GB:
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          discourse_exiges_instagram: "Exiges Instagram"
   js:
     exiges_instagram:
       embed_title: "Instagram post"

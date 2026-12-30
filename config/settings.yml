@@ -1,18 +1,16 @@
 plugins:
   exiges_instagram_enabled:
     default: false
-    client: true
+  exiges_instagram_account_id:
+    default: ""
+    regex: "^\\d*$"
   exiges_instagram_access_token:
     default: ""
     secret: true
-  exiges_instagram_username:
-    default: "exigesdotcom"
-  exiges_instagram_topic:
-    type: topic
-    default: ""
-  exiges_instagram_category:
-    type: category
-    default: ""
+  exiges_instagram_topic_id:
+    default: 0
+    min: 0
+    max: 2147483647
   exiges_instagram_first_posts:
     default: 5
     min: 1

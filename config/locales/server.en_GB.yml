@@ -1,25 +1,12 @@
 en_GB:
+  site_settings:
+    exiges_instagram_enabled: "Add new posts from the forum's Instagram account to a topic. They are embedded from Instagram, not copied."
+    exiges_instagram_account_id: "ID of the Instagram account, a long number shown under Instagram accounts in Meta's business settings"
+    exiges_instagram_access_token: "Token of a Meta system user that can view the Instagram account or its Facebook Page. It needs only permissions to read."
+    exiges_instagram_topic_id: "Number of the topic that new Instagram posts are added to. It is the last part of the topic's address. Nothing is added while this is 0."
+    exiges_instagram_first_posts: "How many recent Instagram posts to add the first time"
   exiges_instagram:
     link: "See this post on Instagram"
-    topic_title: "%{site} on Instagram"
-    topic_intro: "New posts from [our Instagram account](%{url}) appear here."
-    problem_title: "Instagram posts are not being added"
-    problem_body: |
-      New Instagram posts are not being added to the forum at the moment.
-
-      %{problem}
-
-      You can fix this in the [Instagram settings](%{base_url}/admin/site_settings/category/all_results?filter=exiges_instagram). The forum tries again every 30 minutes.
-    problems:
-      token: "There is no Instagram access token in the settings."
-      topic: "The topic chosen for Instagram posts no longer exists."
-      category: "No category is chosen for the Instagram topic."
-      account: "The access token does not give access to the Instagram account \"%{username}\"."
-      api: "Instagram refused the request, which often means that a new access token is needed. Instagram said: %{message}"
-  site_settings:
-    exiges_instagram_enabled: "Add new posts from the forum's Instagram account to a topic. They are shown through Instagram, not copied."
-    exiges_instagram_access_token: "Access token for the Instagram account, made in Meta's developer or business settings. Keep it private."
-    exiges_instagram_username: "Instagram account to show posts from. The access token must have access to it."
-    exiges_instagram_topic: "Existing topic to add the posts to. If you choose another one later, it starts with the most recent posts. Leave empty to have a topic made."
-    exiges_instagram_category: "Category for the topic that is made with the first post, when no existing topic is chosen. You can move or rename it afterwards."
-    exiges_instagram_first_posts: "How many recent Instagram posts to add the first time"
+    credit: "Originally posted by %{owner}"
+    warning_title: "The Instagram feed needs a new token"
+    warning_body: "The forum can't read the Instagram account with its current token, so new Instagram posts aren't being added. In Meta's business settings, check that the system user can view the account, generate a new token and enter it in the [Instagram feed settings](%{base_url}/admin/site_settings/category/all_results?filter=exiges_instagram)."

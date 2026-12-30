@@ -7,7 +7,7 @@ import {
 
 const ORIGIN = "https://www.instagram.com";
 
-module("Unit | Exiges Instagram | embed", function () {
+module("Unit | Instagram feed | embed", function () {
   test("embedUrl accepts only Instagram posts", function (assert) {
     assert.strictEqual(
       embedUrl(`${ORIGIN}/p/Ab-1_/`),
@@ -40,6 +40,7 @@ module("Unit | Exiges Instagram | embed", function () {
     const cleanup = embedInstagramPosts(element, "Instagram post");
 
     assert.dom("iframe", element).exists({ count: 1 });
+    assert.dom("iframe", element).hasAttribute("scrolling", "no");
     assert.dom("[data-wrap] a", element).exists();
     cleanup();
   });
